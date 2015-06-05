@@ -2,7 +2,10 @@ Welcome to the slack wiki!
 
 * [Overview](https://github.com/jeviolle/slack/wiki/Overview/)
 * [Best Practices](https://github.com/jeviolle/slack/wiki/Best-Practices)
----
+
+
+***
+
 Here's some additional documentation. Please feel free to move it to a more suitable place if you find it useful.
 
 ##Basic Algorithm
