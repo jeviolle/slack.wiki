@@ -1,6 +1,7 @@
 Welcome to the slack wiki!
 
-* [Overview](https://github.com/jeviolle/slack/wiki/Overview/)
+* [Overview](https://github.com/jeviolle/slack/wiki/Overview)
+* [Subroles](https://github.com/jeviolle/slack/wiki/Subroles)
 * [Best Practices](https://github.com/jeviolle/slack/wiki/Best-Practices)
 
 
