@@ -9,7 +9,7 @@ Welcome to the slack wiki!
 
 Here's some additional documentation. Please feel free to move it to a more suitable place if you find it useful.
 
-##Basic Algorithm
+## Basic Algorithm
 
 This is what happens when slack is called on the client. (There are no special daemons on the central server(s)--just a tree of files available via rsync.)
 
@@ -23,14 +23,14 @@ This is what happens when slack is called on the client. (There are no special d
 	5. Install files into their final location from the stage tree.
 	6. Run 'postinstall' script.
 	
-##Roles
+## Roles
 Role names must start with a letter, and should probably be limited to "normal" characters. Letters, digits, dashes, and underscores should be safe. Periods are used as delimiters to indicate subroles, as above.
 
 No file should be part of more than one role. Role scripts for different roles can make changes to the same file using a script, though. Care must be exercised in this case to ensure that the changes are mutually compatible.
 
 When possible, it's best that roles be completely independent, so that order of processing does not matter. Roles are processed in the order specified in the roles file (or on the command line), however, and it is possible to make use of this. One role might set up the distribution repository list and another might cause a file to be downloaded from the repository. In this case, the second role needs to be processed after the first.
 
-##Scripts
+## Scripts
 There are three scripts associated with each role: preinstall, fixfiles, and postinstall. (As noted, subroles do not have separate scripts--they use the scripts associated with the main role.)
 
 All three scripts are run with PATH set to
@@ -47,7 +47,7 @@ When files and directories are copied into the staging area, file permissions ar
 
 The fixfiles script is a place to fix permissions and ownership for files and directories in the staging area. (All other preinstall changes should go in the preinstall script instead.) For fixfiles, the current directory is set to the files directory for the current role in the staging area.
 
-##Rsync Details
+## Rsync Details
 The rsync command is used for four purposes by slack. The first rsync is used to copy down the roles file, if a remote roles file is specified in slack.conf. It is called with flags "--links --times".
 
 The second rsync is used to copy remote files into the local cache and is called with flags "--cvs-exclude --copy-links --times --perms --sparse --delete".
@@ -58,7 +58,7 @@ The fourth rsync is used to copy files from the staging tree into the final root
 
 (Other rsync flags are included to facilitate the implementation of slack, but these are the flags that affect how copying is effected.)
 
-##Other Details
+## Other Details
 The --verbose flag can be passed to slack multiple times for increasing verbosity. In particular, providing this flag multiple times makes slack's subscripts and the role scripts verbose as well.
 
 If a subrole is specified for a host, all files for sibling subroles are also copied from the source. For example, if ntp.client.dallas is specified for a host, ntp.client.cleveland files will also be pulled down, even though they will not be used. This is arguably a bug in slack, and though it merely causes needless copying, this may be worth keeping in mind if large files are involved.
